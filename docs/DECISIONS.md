@@ -27,3 +27,13 @@ Rust backend on Axum, SQLx and tokio (the template's stack); SvelteKit + TypeScr
 `web/` product code before that. No own contracts in v1: payments go through the x402
 facilitator pattern, and Solidity + Foundry would enter only if a milestone adds on-chain
 code. Everything else follows `docs/END_GOAL.md`.
+## D-004 — Template pull to c9e944f
+
+The template's changes since `TEMPLATE_ORIGIN` (`7fa7e17`) arrive as one reviewed diff,
+renamed for this copy: the parameterized `scripts/check-ports.sh` (`PORT_BAND`, this
+copy's 63300-63399 set in `scripts/check.sh`), `scripts/check-workflows.sh` (no duplicate
+mapping keys in the workflows), the `tests/attacks` workspace member (the pentest
+regression suite plus the proptest never-panics targets and their seed corpus),
+`scripts/fuzz-smoke.sh` wired into the gate, and the `config.rs` code shape that stays
+fmt- and clippy-clean at any crate-name length. Rationale: the maintainer's security and
+stability rule lands in every product through the template, not as per-repo rewrites.
